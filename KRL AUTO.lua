@@ -1,3 +1,625 @@
--- KRL Auto (Final) by Shiryuzhu
+-- KRL Auto Drive (Final) untuk Delta Executor — by Shiryuzhu
+-- Mulai dalam mode DRY: hanya menampilkan keputusan, tidak mengklik.
 
-local PAYLOAD = "_(>o|z7!hvj9d@50Er}m^kJ^ssekJr{6uwNm@QG4y-f_`CEEy$^dj@=uVbpNRq!Bem3V32kXjkyK9e~9ylke>wSDU)^#EaFjWrtDmP`e=0I3wtu_@>Cxp1l>unJ*goH171m_|VSA&WSG<TB^;>@of&u?1@`fjv~vl0*soYVk*y{vzk`;B@3V^;sY$i#<-zoJJP6C6y`E_9XK9rGNZn{7oQXo_J;O^Fao;A(cDY+7rs$wPodOp$uhU%qUsbl|)GLDve{m!wtviw0@)ruorZEgCP@_oJItlPM0E=@GYjztZ?%wrxzeI%s*S&oDwJUFsLYo=P2d)=rh_Nv>j!9pL!F$l}7{iDBBpl!eP6;r*P*f?;~Y;zdcC7kV^%>X0ASw;|S>OwPo2UrxIyxiFy;gl}7{iDBC@gv3#b@tZ?%wrxz|lgF9Q>sYC(pA&GaR@F?=zuVcw1ya;3_&Inf4fK3w6F_LfHn=R@7p?#_voGA)^k2zM`(M}clCyykX|7owimRQGZ=tO64fjt25oLn>VHjN~g^l7Basbl^*v<OLHoGniJm_`BcA&GC@u_WmE=^KC`x(8um%o}|0*%d(SPVxc0+z8UbgGAnJ=tM9e*>oD0*$6<lY1VC@{BG{Oq<E?>v=d=w%sN}cm|H;hFq%Htu_fo^p)uz<xdmx1h%r{uiAfWkO{f{W!5-AugfX{lvjuE@iF6v5*$6<oY1=u5<Rqq`;9}z<tOaZ?fjvmpkq8O=F^_GT^e^G{rGNe<z6EYBhdoHrjY(>r2e$&J)E?2?iAAb$^-(M?%y=4?*$7R#WS=O2_$sFErDg9Rv<x7Ag*HyY*<1zXFpfEa;bHaoqIBjtxI}DgoH<FCi%kukO|t@~-yY7=j8&>}^;IrDz<3&$*$6<oY1=80<tXjFw0`F<x(Fa;fH_gbmPSDHEsrdm@Gp#%h+fzNiXcf{xOfMb$QVqwWZP}jv0<yQ;C!ZRzXft{hj>xei(D1Ae6Ve!`6%`2taPeBv;}l7hcsK<iboE&Ad)YE|2XgVp?`oyks(7%pm+zD$p%%sWZP}jv0<jY;4!CR^$9P1vT7EWl1&5tD3C0gu^{36vN7i=y8~r>i8UJAoJtA*WSTma{Y#I|lwR5sm?ct4r4|~B*%(Z>WZP}jv23fotugs2w*hQ>fp~Y;fe16>D~oNp@H6fBvKxaRoFh(8pa*yMt8XdUWX5gGy<w)k;5?^nxI}Ynjy+bwln4|4DuOJSu`J{7p?QEsj3G=yqYq{Kuw^O3WX5g4p>3wU;4!CR^$%?!gm_8Tm|Q^QEtNEt{bB9su6X1t-)&P`tqgPcw|6Ao7q4x}v2(Mn>@lir_(>pRz<5`}l}QP=DV{%-=pgpJq;U8p^$uZtjWZhFmq9@MA=^HH@G|e{t{a0NfhAN&qZVc4scj|GWX5gAq;00X;5?^nz6md8%qv^kn?Ve>DV`&j@H6kdlV#;R^(kR|hdoHW@MJ044X+Zm-Vf8x;4G?n`9vTt%y=4_)Cd&#D4su+|1$5rq<E?=p#^g;pb>Zetq4e@aoa4J@Gq*p^Czkyun1vbi$7b%&?0HV3cm=Z&I8BOgfX{l;YbPxqYi)NrfMPC0NZfXqiu|ogkHrSiYZAz%w-ya)d)bhWZP}jv0<yQ;C1gfybmB_g*H>#m_$J5EtNTeu{GoGqGaJM-)&PuqYq{Cwtp_SdD}UL<Rq%S;4!Lf_(>pqi8UI;m`N13CYm{w;$iLhqjdT$p#^R(m@P=cmk3X{FP<)u;UMz-t}*8+xdCElgfTF_v1csP8@V5~+61Pc;3TF-+%QQ^r+5dK$p%upPVxY~-yX%)fnUuDiX%Z@%w-yf*BwlqO|=4`(h1qwg;LJ|^;sZ3!f6Pb*$6<oY1=)K<0|j(p>X7ExJz?T-grvViwF+*FqkFO<0R|7=z8xiv<7T%pE*>G*+T{NEte*h|7eVqf<wy(kULCIt9S>O$p%=vWZP}jv0<yQ;C1gfybmB`i9B1Ei%ku;DUKnP_+jMut91A#v~CGqxEW~UrfM?Q558^5v2m!b^*yR=^+_!*fp<yi%LG9BF_$czu`J{Br*!x!xI}YrjVv0~j9eA}WQZu1^fKq~;CSRE-x&%7fHzszl?W)~FpD0M<2UdAr7^c`vIT8x)*oNPs!bB%Etn|WvkCI)utM)XqYYzg&T%l?mP-NqWVj2n&IixYg)z5m_b*aHtu0R2rb`d`B9bcF`!ebC;v0Zr_(Xdyhb>gpkOV;aC6+AI^(dzBrGNim^$BTUg*8vw)d&stFNh?W<SeG(;3}#(v<h%<%sEuhl1V_SWQ!!2_$lY};Arb(p$%kjhf-G9nn?_|4X+5f!eP6;yBmWy^+rrbp%HHAyJs%K7ujLdvjge#wPLCuya{P~%y3cK)<8+MXxn|*v2eD%y*+?Mu0$e2r4@7IrfW6BX4h@j-6Zz>voY>1tOX!_i8^1~j7328C66qJvu&oW>@mM=s7MM2mv|Wewt6ne0J0vSvu&ooig5TXzC>$cjWbEumk3DuZP{Vep>3wD@FBWvs7MM2mv|Wewt6ne4735Tvu&oojBw{I^$%=shbvXt*#HFNFVb(=v2m!Z>@mM=s7MM2mv|WSwr4WP39<v$y<w!ysek@C^$=xzjxABv*+mKYWYZ~t`e>xF;31}L<W?{)k#sP=f(Sy?2(%ut&KAeilryGm_bz2>jd)JNja?ABE}9{g|6#8Aw0fg%`9v@x%x(&ogam4yKihAx)B?lN;ytQvhXHPFjW%1CiA@swC6+Ih<sj(4>@m7x<VYYt!fhJL)go!^WZ46|#RAU4gjC51nMN!w&J$nUj7b#sD%(Ag<6-FXv~uEXrvYs&z<3Io$s0_!bk%s&>}`ycyD_LAfhAH}vl?jjvTZ`UWZ4Xv^C0N@;C%lev<)D9i8UCT*%(fyXxn_+qhb58${6u%_a;(LryXVcxNkzcWZ4Ii^&qD2rF^Pnu@Gw~&U6}w)d*9!IoC)1>S3hLlwR5sm?ct4r4|^Q*$N`^Hj^lt<tV1^rE~8fpa~#9+#edBlmSA!WXoaHqj9F->>GnO^+rfRpd4lOt7$9JX4h@j-!Ah0s4@5{xI}YrjVv0~oLUI-Dvu=Ay<xYp;3=vx`EChy%zAhJw|67o1+@yX&IZTL;ytQvp8;fV%s*S%jX^-;F`7Qqxh3-U=`*Hm<w`Ol%xfCT)go!^WZ53L-WJ)}k4D69`9vaIi8UI-j9L}>FPbCN`XuG}uyFn@yG9^$z)~~J*$Okm3#$^Q)CHum;4{c6rwnCam@yjDkO&k0DuOJSu`J{7p?Roms7MM2mv|WDux~Eb2&4eD!v@dO;ytQvp9OMnhj>ZSn@tSjDcc~C;~?(6=zODY`9v@x%xMaT*;P!PIq^rB{vzk`;8o8Glrc<Nzjz0ijY$IgA=NIJ{x9RTgICRE-)?MSk2zMCpIr|0Fp?sgu`=W7gLmy@ybxt$z<5m7m0bnCPVym}@*wKHt90{V^$2ew%rH}z#0UxFA(j@!%x$Lhv~=ee<~b}bg)Cp%q8vS)O_D3r|1R>qtbVFEy#a0n<xx}7*<2atA=5jR{WRmW;4HUn_XclafIVB;+Xxi@A(d^n*9P78rD)e|=tOpJfGuB_oJItlP4YjH<uvs3${6n=v2F=?jWkcv*%d(JE0s8z^Ca}O=w;<Up%!Uii*QWVm0bnCew;pm^J%29;ytQv`$j1z#Zoigp9l{4Fxxwo{WRmfuVbn@v<P);%q9nyk4X&TA=^2e^e?9GrDgv<yF_JRh*C4bm_!xwWX5fo@HOtUqkZckrA&5jfGuB}*+dV!WRoP_n@I2b;Ck;h^;tbG&JcC`y>}wT1+WO#u{G}at}*;Axe;Y9(Rf$ZjX+NED3l_Gxi{zWwREay^;9l9#du%Yog!(}0=yQV^f=qS{W1J4xe;Xqi8fxn^H>A+D3@iD<S*svsea^S{B8+nig;7RpFs@rWSS$8u_*QXseSKcmLf+{su6bb&<GU&A(cn{m@Vo4p?#`9v=U`%%w-z?ja(4KA&EPk@+7?1lU~FKum^8yiEv2Lm`n!#D4u1v*9O_!iCxcS{B8*ciZ@7?rUXF#FrFaP_%EjPuyEr(rc6m%sTFCS*-Q_eP4YyY_hI$?wsh_nybxt$w`phU*;ZY*Dv}}8<tgLy;9~DMmI7xcg)Cp%)d&;zGM*`~_%-A3n;_Q_{6uA7h*C4YoJItlO`ao=n<VJ@=^KC`x(8um%sx-qnp_F^D%(Dl=Oo4Zr#YiW+!SMPfHV@(j79_FEtDhNxJ!?esduV7rww##iZNEw*<1+nD%(1S_%-AEseSKcmLf+{su6bb)d(o#FpD0M<2UdAr7OT6nkq$Lk2hY@(Q78qZPIO#|0Rr+rGM^a-vMrF=2BMJnn?_|A(bqa{UqYC;C1*l`9xu2g)U#0#0UoVD2OQ7u{HGQr9G-Rrx9fYfHzszl?V;^Af9c>v1!xPlRw@gpa*D6f;m{*oJ>IWDxYnd{xzn^i9)0YupMGyjVfO9mq`NqA)jQ_@Gs)M;$`JIwhSUJgDM)8lt&fhA=yWm{vzk`;Bx;yg$s9Uo^%@2j9Mb)C6Flo{VwJFtTFl|v=?O}%qUXUicK`TWS=O6@H6uCu6Cwuxdn52uP|HLo=rfiWZ55~-(#x1@I9(3v<P!+z<3J1l}7{iDBCW8{b9SkyD{2q=tO&Sz<79<#0VSeWQIqW{vzk`;C<^qp(SH_g*Q}}#0WyVX7M4L@*wKHtZ?}_h8=Eg%w-yf^F$ByC6{fN@H67kseI!&-w1DQjWin2j6qDdH;*iU<TA?ttUanOp$bo6z<5~0muwR5XxlG<{|xE*r5k`@_(VN3(Pamhj9dx(WX5pGtbB~|uX5`k^#XNZk1SKzmk1Q^Y?NgFm^0()wPWOL{R=Kyi6Bmmo?8|5Y}s+I&wtyt{xha*_eLo+iz`pn(F#7YH_&g`v16pP`gZv_w@e}{pK~6S)d)hhZPG`P|0Rr<tbXY&xkP4rf;&#$mPSD2ER;H$xh}7l$$jN7v<M(=nJOBJ*+*)gGm|8k^kL=bvN7u-u|#8go_Iux*;og+Ae2Y_m?+@Aqh$DYoEJeR&L2<Swn_@}Cy#I4u^{OA;D6;f^#^r)!VXi!kV*{lWRE40|6%m_v}E`q^#WmHpFJAVmrQD&O_D3r@-+0PiDJuS_cvpFi9J;Cj6p)aWSS$8u`lWA;Bx;y`yp;`jx=A>*<1+nD%(Gi<uvs3;CJgFrU4*pf;=$3@JkitWX5fm<TI$vp=0kNp>7Flf;=$3i%k^bHkECF<22)!rGM^5-w1DQjWin3j79_FEtDhF@+9c#rDLKa{B8++i7ZdWmk1BJ1(`mZ{WS9Ukbe0kp$%_f%ySyp*J%ReE0;Kc^b+sqr7@*!=Wb<Sh*B`ymP-NqWSuyg@-^@Bt}*&8rx#^Pg)2^<iUDe#D3mUh{bBI2;AG?_p+r3{pJG<nj!hE3ZNVys<Rh-X>@%ip_evrs)-_whnm|ak8s0wMxn!%Nn>6le`#CEo$tw__k{1oWVA*8;m^Y@N;AQ0^pb27Yo^VW_^C1cGWR)U-u{WmasC49PrvY?(o;DiUkVHW8DxXLF<0SIvvVW>MyA5<M(PbKyl0`zdC6y`E=V7e9@gcf=^$T(?no?icog!-cE0`>pu_yEMqh;eGyF_k#fpAHl*;)nTF^MD8<u2&xt#j`_{TDi8jVxK;(F#7lVV`E*wPUZe;B@3D-w1DQjWin3j79_FEtDhF;wa(sj%4R#rcEGxi7ZdWmk1R2DvltQ^fRvR`h4p+whSmNvTz^M(g8%ZZQCM-u`;~yp=IeL{YG9U$vhFB+*?ZgDbyv<vuLlqrGM^5-$^Ylk2y%**+c>QG>&bD_%HwbtTFQ~y8|F&i8e#ll}SMJE!#ek`Y7`JvN7f@w*hP}hc{l**;@(uJ(?lZxh(JQ?lH)I<WwmHfHzszl?VpnDwsK){x7EPsdnToxhHR8gDMi%mrDrvHquA^{VwJFtTE{=rvM-`%sEulkw+4_6q-Mg|22%1rhfQribOpw-E<m**-Q_eP4Xm?u`lWA;BxCeu|#it%sX4fod{j3WQ!`){xhcYuVtz)v=(GEr7L@%+iw;A3z;X8@-?Ki;AP?|yF_Aqi8)c1oJItlP4Xd|@*wKHw|V0@utYsBmn9mS)CdgrDT_GN;WYB}s4@8^yB%R-%rslso?8j!PVz*O{xhb+>@nqRyb2&^oH<j)iU0%lHlKI1^fkixvvThuu?22=pKueN*-Q_eP4YyY_hIR$iDJuS_ak*@qdHL1np{G@WSS$8u`lWA;C`?LrX?sWxIIF{wMhc<DA{Dx@Gs)Mu73V(x?V|rt#BCQoKO_iF^@T$|6{Mcp?~gdrVMX+f^b!y*<1+nD)B`9m`LjKqj2VIrbIn1gLZq>ibo9MFrFTr>m-bn$rytrvqW<sw0H!U%?JVcAlp9L$zi&^^dYJ(y8s|#jVw}`m`W4BH`Nu?ykYgTnK-I&^;aNzggsQf@F8iQO_w5<@GYkP>@og6-)#v8<xx}7*+*L5H@aok*evJzrCsYTum~b2%r{7vmJ%uC1=DZ6{2<}@f@J<Ux(XsE%q&vUmm+DNP4Yzj@@=N+vN5-8x=Kl7jXz)XmP8Nbch_y3zX<F6r*z&vv<h>6jVfQ+no(+=P4Yzj^ey%H${2%1+-(VMz<5r@*%d(eYPl?z`X==9wSVppx(IK4-*g(-*J=UuFPuM{<S*jMvT)=-r3G?pf;&UK@F8iQO`ao=n@Eq8$r$4*^$>C{(0B@&%m@_!A(cn{m`IP5$$0E+wn|bi(s&A)zz6~PAlok5)?v84@ISL`v<hS{k9K&M#|TilecLRW^<n9!hIr&ClMQlxm>W{wl}s=32bU~|;%TJFiBjc0y8&`6#duENoJMM%P4Yzjm`L&Usb%jM_7iAlm^~Vt*%>{zdD||L|25<9=zgO{+-(U5<xyYRog!(TP4Yzj_$Q|R?nA0_^;9l7%sEuk*-K8)WXEm9zjdbku63#}`z9bV%xDyY*<1+nD%(Gi<uvs3;4{Ywhb2fX%so`o^C4-TP4YyY_hIF;k}<Sw<w`d$jW%AFng%DgdfR>4q;#hIu63#}`z9bV%xDyY*<1+nD%(Gi<uvs3;4{G)n=MXB&Ujzhog!(TP4Yzj_$Q|R?pCUD^;9l7%sEuk*-K8vWXEm9zjw2}p?~gdwn{=S(0B@&&j=L%A(d^0^fmMEt}&<toGw9I&Ujzhog!(TP4YyM|0Rr+$rytvy8sFY<xyYRog!(TA(biqm`LyY;4=LrybxtB(s&A&jX(wYWQiz%<TL2K;z8dSoGc<Pi8fxB)CEA~EtNEt{bB0-u6Fq)r(PgzgEU{?*+K#PC6!10m?G!zq%pT_wgqx(!U$W%oJJI#O`ao=n@IHdv}E`q^+rD|<~>x?^CC^UWX5pGtbC^Sta#yU=vh58(NY(h*+UQGC6H}^<RJCEp>^wQu?-+)jW%1^*<1zuH`^V>z5}<ijy<Y8v;bi)jyXu)iU=9@Dx7VH@GR$-tbXY&xkP4rf;&#$mPSD5Etn>t@H64~v^nN2w*hP?=22GInn?_|D41c?{W+$f;BxOGp#gFxfH_#wl>tu9Xxkx`^CarCfphsIxe;`0yf;bSjX@9jYNJQ}{VwJFtTE|1r$jw2fH_#wl?E{OHl8DZn@HgDvN6?c=tMCh%xW6bmLh4MEuC$e{xzolwPUIyr$l3Wo_Gg}*;og+Fq0^nu_N^Op?az*y8sFY<up~)m_$JJA&5EHu_N`D$r$V-r$k>O%r_d|mk0^xC6YgfxgzuL`d05akpXjUi8fx=ms}ISZPIO!{!5RP$$0E+x<r06%rslooJ2tODxYnes|fYn=rheZyend4i91e}&<FwfAlp8i{x;~fuQ-53+-(VOf;<}7*J%ReE0;Kc^b+sqr9aYa>qId;%sEuk*+)*+CWs=K<Tc~YscY|IjYK>y-D(P#m_`J*E7c5^;x6jwv~<}euK_Ms%w!sY$s%c<P4X<7^<n7pv@xP&x?V|rt#BCQoKO_oC7CFgvuLLBvN7d$oEJeR&J17AjcOI+Fq9+KxM-&Qu63#-`!Hp8n0Q2r*$P6wWRE40|4WaQ$r$D%wgqf1h#(q@*+)*+CWs=K<Tc~XuVUjkybEq1w0IYnl~8J)P4YyY_hI7Y;4imq<wRj%h<IMl*%UypblWVN^<nG$w0Wd0w-+dFi8fBsivSP4YNBn~u`T7a;4QaoxdmctfOdP;ibo9MFrFTr>m;be;6AE;^-mx?%q&vUmm+DNP4YyT{vzk`;9{zA^#FJ-!FUqb!(kKFY}pEd_yhClw0`7n{6t}3h<FQ!$rwQRHrsvOn@Eq8$r$4*^$Kr#%sNSzmRdmMWXElm;$iajrGKg}uorY9%sNSz#0U?&WQc8%|0Rr+$rytvy8sFY<xyYRog!(TA(biqm`LyY;B)Ukp+t0Mi8dO=oLm*<D%&rS;x(rDu62M#+y`}h%w-zXj9N~|C5b4S<x7wFu62M#rvY?(o;DiWm`VlvPM#x>n@j5Qqj2VIvk`7>m@!q^*-i=NA=5sc_Alr0>@lQb`%MZ5fHzszl?V>EdE0&dm?+@Ar*!@=x(aS<k1SKzms>#NES@9&m`LFAvN6?Q^#>qlf_PKMm_ZWcY@8^7@-FD}rE>lyx(ah9pD|t8m_$jwWS=7bm`IQDuX5`k^#yWipLhqCjY$IgA=N#V@+z*g?mweO+-(VGig-%Ym_!V}B90@M<tXX%=s18y+-(VGig;O>zd;i6WRE40|6%2)hIsfX{SaYnfISq#mskPxFVifB_A;uy@ja?7rvq~!f^ieQ@F8iQA(uXpu_CD3wSVb2ybEq7m^oP6oCX#7G@34-xghlVvpuSP`9xuSiz^h_&;da5DxXLFm`LOEq&TWLy#a16f_M>%*%?6cDxXLFm?Y@=${6n;rU7Ya%sx}aoLdR-Dw-kG@Gs)MuyX4lxlCqfo;^w4o<;%tXxl!W_Alr0>@lQb`%NHvggsQf@F5PjdE0#cm?Y@=${6@5p%HRm%r-F6mrQD%D3mUh{bBO_uwLvc^+_!*pFLLIia`jsFO(vN^(g54v@!lIr9^aVo-kX}m{>skE0jNw_%G+_;8x!S-)?MSk2zMCpIr|0Fp?sgu`}oDlyLfFtw<nuz<5&Fl}t>xEuUomm?+@At$yw)^;tbG&MZ~Jnm|IgFq0^nn@Eq#iCnNBunJ^agDqL#yj}(QFw-QEu`cwz_dTk7`9ydk%pnuK@F5iTH;`k4@F?=NsD9=s^$T(?+;$3q&?0G`60!i!!X)VVlz#s&y&-mMf-Dl=od^%*WXxgIqiv?;>@o9Y-)&`LpFJ?X@O~-UeyAv#^$h9gvvkNgp%8CisV-mHjQ|+CWP)MTp>3w=vSjaI^#fsJiF6u=&?0G`Fq%G}zc%Oev^nA<xd0$xo_GqG$sI|ZP4XMP+<Vpdu64&FpciFKnJiA&mu(jEDvxE1y<z{c;31}LvjuE@iF6v!m_-G<WXoj!m?Y@=%5>x?-)=1<%q&~S*;@ttC6^@B^(dzCp<&}cv<e`4o;g&+iAfUnD%Wj+`ZV;tq<E?!v<hJ^m^n(9kX#kFCY~de<80*ku5kElzXf!Agi==6nn?_|B90@M<tXX%;BxCAyasY_m^~7n^C1cGWR)U-u@}$K;AP?|yF_wpm@P=z*-iobH=b>g|0Rr+tbXY&xkPhm%w-z>ms=F}DwrtR|0MCX;zH>@umNsKnK2li^C1)PYQH3h;VtLnk7MpBr$jw2-DnDj$rx&$H=JX=_Alx0rB?qXoC<Smn0N=5jan7*PVzmM@Ga`Krex$Vp$%_f#BmzLo(41YHl8S&*e~_?v|_4p^&xJ1fp%%si%kXj4V6BT<ua(#uYd1sunJ@+=22GInn?_|H<Kih{UxTL;8^58p#^SjiFQ=djsQZ#A%i)#<Tdj0t}~-X+!ttPi8NlBszDm^WX5fw)hO$)?sxbjxHn^OfISk1)d*3(PVzpS_$2E2?o;b8z5{Y$nKoYIi%AaTG@3t=|04gr{V}^n+!ttPi8NlBtxXu?WX5gQvrCWesCe%nu}V;Ho;_5<*%d(KBk@Fs_HWkwvUKD)^;sZknK2aSm|6w-F!4ly@G|YQw{YV){ZuYL#ZoidmP-NqWQZu5<zc(Mw|@91rW9dqiFSFyi&_QwFt{w4^fTwPmU!<wr3-R;zcE14*#|(SPVym}@*wKHr+)rM+z4-NjWin6mPSCTWUd6KzX<5<wPnaDvITB5uQycLoJ$nHB90@M<tXX%=y;<>+-+%S%rO+=icJ#UDvLOP#W?o(;4HUnkP3BU!VO8%i(wAuF^?II;UuWZuVm>Y^$T(?g?4YmoLVXQG>$o-=rQBH{Vb{pyAf?5xhr4AutpH#Ft0R(^l!`ZwPNoMpb&Inf@vDVkxdSrP4YyO{xznc;79K-p$l?6!Zu&P(LqkfD~Ke3_%7(Pm_4c``!sKTg)CFpmj*e$PVz*N|0Rr+rGM^a-)(ShjWkxDi%A#5C5vIy;w0$l?n$O>rU7nx!T}S#@LU1pFV#Ag_%*Jr?jxf{+y`%9)*MsBnnw=#A(%PbxJ!@jrz_4WrVw&rm2eZi@IeN*Ba}JR<tgLy;AQJPngV7n(RfMHms~))WSk;^u_WmE${6@5p%HRm%s*Ab*;ZY*Dv}}o^e^I<%6;W8v<M(*nKoI&kVg);Czm9b`f2j~vUcw{{B8+igF9Q>*-JpGWSA(L<s|gAv~c(<un;K(=2278*+mcYA=@*_v19K1u65=qr$!)pggsQf@F5BDWR)U-u@}$K;C}dQ{R(e-%q&~SwoV4OC6y`E|1R>qqj2UWw-#Y~iEtC1*<1+nD%(Gi<uvs3;CJgFrU4*pf;=$3@I(*vC6{f4v3#cf;5w=}v=mQhic&Mai%k^bHkEDM;UeeptU35CqA+28z<5fTp#(tZYNBM_n@HpHq#J-mxeH@&fOuTOmrE4>E0t}X|1tCF=wkjYp#dob<xxn|ja?G?WPnHgm`Ky^rDMY)r4e*ml_+1A#0Vw%F_vSY;w1Fcu3`T;fgNyb!VFcynm|mq5r`;;*e~|zv_k$Zp#dN>%qvdTjZI9QP4Yyf{xa|Bsea^a=tNd)k1SQi$_5VdGt(~G$!(_o?ntI=<xMOus6AH0m<V0B5}q!A{xh|+x^(y>`9w==l^a#loCsaF0hKtJzY62zgMRKQ`!Q~1f;Uas)go!0Iq^i1|0Rr+tbXY&xkPR*(Rf_mi%m%5C5bAL<!{gPuw?!YumfRWz<5*HiCq-G0hKtJzZCWOvRLFipb%4fjVxc8yG;lFD$-%p_aN%-r8s~^yaFJ4jVfKzjS?y31=DY{<S4}Gv}NTY_e~&rggsQ3mk3L$WSu02^l9?^vUcw{`zddGpFMcOja(1;b-yBm|81uJ?n$O>wn|wi%so`o^C1-WH;`k4@F?=N@IShF{B8+g%yS2qpFtAxY>zC4_9XJNiGTVzp&@Q+i98mUkVX*VFw+Q{<SeMjvvl|cyA*YLzbsqBoCYQNAktyf_aN%-r8s~^yaFJ4jVfKzjS?y31=DY{<S4}Gv}NTY_e~&rggsQf@F5PjZ^mts_%q|Rv~c(<un;aogDpwYyImCHE0uhq;cce=?n$O>wn|wi=20`**#lj-B9cFmxi#nSr*!^em<x4%i5gGCjYkfq2bUz5`e=-l$$zS6=tO2`o;?!7m|6$&Fx3o~<tXs{v~=!Z^$l)*nJg0Wmt76H5r`;;*e~|zv_k$Zp#d&Sf;<zO*%?WlO`ao=n@IHdv}E`q^$H*`%xEyumrQD%D3mUh{bAtfu5$h*x(XnEo;^v#(L)LOAlGf0xJ!@muX5`k^$22O=2278*+U8WAlq=sv18W1;AP?|yF_ekfOrR&np_OI6rdxin@HpFvvlJs^$%%ah<FEz*$N`HWRE40|6%I?tTDH2wh(L}t^-u+^C1QMH=ZPtu`2KLq%pT~^+rWZ&UjAWoJK(VCYNo=u_E&E?o`M|+yQKTi7{N4l0gphWX5pRvk}O@;AP?|yF_ekfOrR&np_OI3adx`^ey%H;C<*I^;sZom^2jmy9fpOAn`<<_hIPrv@zx`xkPkki8e64@I(RRFuE>)_%7(Z{W0Msy8s{{!gv^$jX?zVFWV`d<s|Fqt8nCQ-)#wei7ZdWmk0*-D2OQjm?Y@=${6M&wgqf1gEJb6*-H%mCy-@?_#*Aep=0eSp-gOSfN>MO@I(RRFuE>)_%7(Z{W0Msy8s{{!gvzd*+&w$X4z!azi+0suX?I2y8s|8%sf-vl|c)&WRySDvthy9hfv0D{B8++i7ZdWmk1C1PM#x>n@j5Qqj2VIvk`7>m@!q^*+~%RD1v35_%GtI;D4h=+zn<fh$=&ujX(wYWQiz%<TL2KrGM^5+zn<fhcQ&s*;ZY*W~*=1@Gs)Mqh$CTx)Wu5%q9ny$p{qxA(cn{m?+@Au73V(r50s<pKuuGw+czOFq0^nu`}c8wPWOLunJ@Z<xyF}i+B&<A&G6tv2l!)$z|(5zDjp*g)9<>*BMp5PVy+4^-GWRrZM3qy8s|?(Rdj3+Xw;qAloLL|0Sm5{V}Ksmqs9Of;<}3j9Mb)C6Fl8?|i1M;AP?|yKV^wg+3bDmRvyRHl99*xnsoB;y9`}y#a16o;^;&i$*~5DxXLFm?HD<f@A9^utYsB+)^{XjY$*yYK$zM<!QFF@g$>0+yQQC=2278*+U8WAlq=sv18W1;Be$9^#^r)yf;nKiwGX7WR-1z`6TF<$r$4*^%QbzpDPlTsR~TDD$;F$`6TGQqh$CTx)Wu5%w-zc*-Z}fPVy+2;w10;;CkaCu|z#H%zAj0*+~xbWSBUH(=+Gxr7`qz^$H+*ggsQf@F5BDWQ#wM;xewkf-|OUyG<Z^ggsQ3nq3mrHku}pv3#cU;B@3D-)&`LpFLC2*+U8WAlq=sv17yE;xX$Yu|#8go*GEjl1)JAdE0c<<tgLy${2$svqW%wi7QE;+ifDXZQD7V^e?9VwPVOWv=3!2(Rc%woJItlO`ao=n<VJ@${VL)^;tbL(PbLkl}QWaE0t}K_+izv^CYTq=vh58<}_8*m_$JTD~Thd{xXd5uX5`k^$c%(f<0cF*<T3$H;*Ba)hPAp>@oc$yccw0i3?xSmk3?ABAOwG^lhf|sePtwvjuE@iBd4zmP-NqWREO_*dpokl634w-w1DQjWin3j79_FEtDhF`7Y@8=s18yyaFI#gDe`~mRb(SD~N4?`6TF<$r$D>rVv4Gm@!q^*%d(JC5r@?{x8({ra8D^^(RJ2!Vq=kw|6Mm2)|_1@Gs)M;(F#Sz87y`%sf-oj7Ay$FPbCPu`cwz;&|aByF_bZjWbEumk1R8AetuB`XuuBtz@W1+--7em@P=z^C1QKAn`<<_hIPrv@zTTm_%=U%y3lLjR+L>G_)&{u^{OA;D6;f^#@^Mg*r&qjZH|tZQD7V^e?9GrDgv<yF_JRh*C4#mP-NqWQ%Rdu_@{Au0iEL^-myrjVN`|pCW1JCz>IcxijbLlyLfB^%O2vz<5fTpaekF0=#3q-V?~eh+f7B`9wG;=22GGid-S|Fp?sgv3#b#t9|PyrVDN^h%s2gmr)7)C6#af^e^I<$~>oRz6El6nRpnFvItGL6O$x|<t^jC`Z4J(rwt%vjVfE*mr((`WSKac=qT;{t}*#3z6ES&%qv^gjR+IsAetrA^(5{5v>WClwgqf1iY-*sjX@9jWSA_5^#$+lv~c7vuuODkm^5FT*;o(wDAGs${VwJFtTE|q=tN^{f-GOf(Oe1RD4t~gm@Vo4p?#_@uorY9%sf-XjR;-0Dv}}Cu`loO${6e;r$k>O%qbe)mk0^xC6YgfxiRVTtT?JDx^4*vfHzszl?Vj4dD}ge<1*vfsbc<Qp&TfG#c?pc@IeN*Alo^d^e>E*$r$D%wgqf1gFalB#0UfODvv0JxiGK2?J?;_+-(UX!FW>Ei(M19Ad+pL@H6u0;Arb2vP5%lfjIz|lSvZxFWWwy|2XII;C16{z6EY?f_PTefJqX!Fp?>i`eEeqtaRdRybpDH%q(BUn@I!qPVz+k_$Q|Dp=IJ?v<7n~gFalDpaDRuWXX8c@Gs)Mt#JM%`vqcs#5Y{g*KkR<c-w!(p<(j%rGJ1$+-(VBgF9Q>*;@nnHlA(Cu`K85s6Xp2rc7^Wigse2*#khLWYKMz@HOtUp>z3Ux&me(wQ(@M@F8jbBHJUI<zeLbvt_Cyr$lpYgDPK_#RvlOH;-+A`6TGQqICH<`9x%ApDY@R*;@nnHlAVB^<m@lq#J`p+yQQC=20`!mrQD&A(biqm^0()wPWOLu?=&2<~>x?^CArRCz>JD_cZAKw0Pwr^#^Eck27-Ei$+N2E0iJKn@I8Xsbc;hupnuDm~<MzkwFvVD4rgX^e?8M;D6&F`9x-KfGc0U@J<iqWTau#{$cO);CT8iycTmNoHte5&<F(hPVz*Z_hIto=zgPixeIq|o^TV5pFs}uY}q=T_%ibGr8A~%<VYZTo-JRV*<1+nD)B`9m^SY8vt{Nfh5=<@%w-zGi(LhsP4Yy8`6%`2taQ#LrVt=A%sX4fooor@Fq$Km^l9m_;9=z>xlIZO<xx}7*<T3$H;*Ba)hPAp;AP?|yF_Aqi8)c1oJItlP4Xz3^-GWVu62M#yaFI#gDe`rkwFvVD4q$O;x(r7vN8Q6yccw0i5yeJjR;=12fYf~*$&jxpH;&jfkZ1V-Dn!akxdSrP4Xq1<1gd+;4G>tv<P!+=22hUicJaeWQ--9;x+2{gn0Ql^;kVFuO5Awv1c;b8@~jn#bM|3q%r*@yccw0i5yeJjR;=1Y0hnx|0SmLuVtzvx)yG0h*C4Ym_`J*A(bqa{UqYOp?~gdy9;zKh$=&ujX(wYPVz*Y{xj(Kq%pT_p%!&(=20`lm|F|EH;XKT|7q^>u6m<J+yQQC<~>x?^CC^UWR@hF<shc*rGM=!pbB9wfjv~toJJJlEZaGo{3Ge{;CkjQz87y`%qw5qm_!MkD3mUh{bAtfu5$h*x(XnDi7ZdYu}2d5Y|=;l^e^ZCtaR>R^$c%(f(TW_*%d(XC6_*ty<zC|tQ&(Mv=?+wk1SKzmk3?AW{4=7<uvZSw0`F<x(Faepc!%Gwq`<|O_w5<@GYkPuYam>^)X3Z!Vy%*j9en}Bbp=5(k|%prE>mcvk`7>m@!q^(LqU_P4Xm?u_&m>vvl|cyA*YLxFJf?*;ZY*0hKtJzZCWOvRLFipb%7doIModmR$q?WSS$8u_&m>vvl|cyA*YLxFJf?*;ZY*0hKtJzZCWOvRLFipb%7doIMo!mR%F_297y^{x7$^w0Z9$^%iA%nJQG5oJItlP4Xq1<1g0ovoW`9y$f<+yf;agmRdl;A(%Ov<8!F<rDmcf`!sKTg)CFpmj*byWRhc~{xa|Bsea^Qj7<s$i8fxI^C1lQCz>JD<#DE<;C}gHwg_)+hj0_U@Lvf2D4uPa{xzocuVdsKx)&gCf;<}7iUtGwE0`wSxM8ckv>~c+^;R%0jW%AFm_!NTA=@dNu{G!Jt3UlMybvfp!f6wioJItlO_(B@s|D}wqkiNfum^M|#Zoigp9l{4Fxw@Y<1g0ovoZc8unGzX<uqHwjcEhpEtDhFtYM_?rDduoxdm%|gEkt~m|Ow-X7NP*<0SIvvVVX@unJ@Z<t$sok_H#{EstfzzjUvc$$8}>zDy}D!F3wLoLgGAFPAKz;x6dDsBri>rbJ?Eo;pw2fI&d}C7dMG^(5%}p?|7BunJ^no-tI;m?CNWC5Sn-@-^@Bt}(Z4_Yh@$%rjQjl3Ne?WQZu3^fKr4;v4TGv2F?@!FUIX#1&n)G?F8L<YBv@{VcaexeH@&fOuZmmRb|HdD}MB^EB=J;4G>)s7N4snJiDo*%d(SIomM){VwJFtTFg0whMA<g*IKA*;)nk2b3e&u`%cKrG0=Px(8um%sf@ti+dFEG~000p-YVMuX5`k^%r4yi3(rQ^CArRCz>JD_cZAKw0Pwr^%iAqgDPI1jz9_YEYe5)_$Q|CrE<w5yF_$mi8e64@LC1*2b3eu)hPA;uYcqzwh$;M=20`noJ%A4D%)_>|0wF0$r$D>rVv4Gm@!q^*%d&wHl8Mx{9&ZM?mwzNum^8^h%r>q*#=IxX2EUNv2Uoo<8|dDrx#m%i91!rok0%p8QWvpv16v`p<$>-+--7ek2grukVXf$dD|nM{Y#IOsduVBv=U`pi9Q;`kxdS_H<~+<!zAFf=`rsjv2F<mo;^;&i$-dmA(biqm?Y@@qJ8fu`9yMSk2grukVXf)WS=6N<1*dqsCellh(tXuiaA!qoCHANERrsqy<z>}${6M?rVv4Gm@!q^*%d&wDV{%(`XKAQ;xVLR^%H1kk1!gU*9bzpWREDH@GqwEp?2eJpb%>=pFLL6ib)BzPVzsI@&f7e;4G>coHs5<f+$bJyG;l7D!~q$|1abIv^nfKy9ab<gEkW0&?0G`EuC$hzZCWOvRLFipb%7doIM)J#0Vw%F_vSY;w1Fcu3`T;fgNyb!VFcynm|DIDxYngzZCWOvRLFipb%7doIM)J#0Vw%F_vSY;w1Fcu3`T;fgNyb!WC7*icKQoFpnadpkea$rGKhEun={8f_Puqog!(TD3mUh{bByG;ApCG^$jjwgDX?RkVg)=9M^4~zY*!~sb%9MyGmIE<xy7Hnn?_|CD(0->tVaSuyEulxk^E7pEp**jZHB4H<CG>{x7P%uyEulxk^E7pEp**jZHKDKAuPYm?+@AuyEulxk^@NpD|e5oCpE=Alo(6uY9Kb?n$aGy8s||%wz|bm<BkvZ`(eOzZs_du63$4^;$hHjdo*~m_`J*J=<}~u^_0#;5w>5uS!`im@r@2*;)nTF^MD8^e^I<$r%1Ew+Lk*g*Hjji(E+aE0jNn$~Nxwqj}e0^)h8`m^Vm;*G2{4Y=dFc=xDE($#mo>{BC7nh*B`ymP-NqWSuyg@-^@Bt}*%`v>ilYgDOd%jz9_YEYe5)_$Q|MvS_L!r$laHn0Rddv<MI7WYZ&?<ze#tuwLvc^#yKf%r;fS*-HWYEtx-+<s`1O=`sE!unHi2i7ZdWmk0&<An`<!{xhb+>@oTyrbKCA%rQ#VkXjSJAe178;u`VwsdC~G{6u77=20`-mP-NqWQuLcu`%iH;5w=}v=mQhic&MaiAw?dDAPZc<`w7d>@oXdjYuGW!T}bS$p%roWWr?rm`L*cvwEaEv<-A7+;#$<^C1QKAn`<)@G|n;qh;eGyF@)M&L~saja@*sWYuHT<|*&~s2lGhv2F?@!FUIX#1&n)Es!Fbu{G)PtaIx=^+F(hg*8gnmk1R0G}~~=tbDtdtbXY&xkOY?ya#;#wQWGEWZ4F$-2n6HuTK6grAlgjgEknwl}7{iDBC%k{w?JEvQp(ayAU8V%xEyZl}7{iDBCN6|044AuYamPv=U`njVMW<&?0H)Cz>IcxhM1Uqh;eGyG$tr<xy7Hnn?_|B90@M<tXX%;9=`8zD#UqpDYu-@F8jYE0`>pu`cuJ;4G>)sBQ@d<vvx#*>_C0G}|Pau_*TZsbl$MxearA#du!W*+&)QAJ`&+<zcP8@l2|5^&cR9!T=VRi3T~hIol|j^-GVG$z$(0pcZZ}gDp<I@F4~HAn`=~<}>f<rFY{XuuN1>ya#;#wQWqd439a4!X)(TsdDdjpEplHsWw^IolQvWPVz+k`7ZSH;4G><v<GV@gf~dpsYesHC6y`E>S6BkvVYnmrbK-%gDM)#gaJ&qCXObRv3#cOp>pA5u?uf}pLSTnl1WLsWREz2<T0k8;9=`8zD#6cgDOdxja?MtG}2-Im`MAy=^KM7y8tN!i8fxn^H>A+D3@iD<S*svsea^S{B8+nig;AmjR;8oH=QJy^kL`oq%q?^vkh!(#0-1qrfw<Q0n%jD<tgLy;A8JNpcZZ}i8fxn@I(*vC6{fGv3#c0v}O7quoiY_k39hWs%I|KA($eN^l9|?p>^yfxdA9ztq5iDuw*5^ZSh2s{xhb+>@oc$ya#A5g*F=AiAf3NH`6xMvm^8Np);mz_Yie@nJ5^SgaJVFEAd4A_b&9kpFOHP^$l(=g(zFzi(5$ZAB-iP@+sTBuVbn=s7)YhgLqEXn?wb<EtNiz<2A1NuYUMHjuU8Sk1%JO*?tA|FqA*Wzc1tJ=wZ=)h)5uQw`yme&<F+jAn`<z|0Rr+sduU<`wVY<f_Pimod^WEER;W*%5dAgw0Z9$^$c%(f(TW_*%d&+A(%Ov<8!F<rDmci`wVY<f&&Zcq8UBAWS?W4{xj&t@l4Tvh)p1Cf;=$NmrO~WPKYdm^b_Oz;4G>?v=U`njVMXI^94<}F^M>U@GqwHtA6Bm^-Me`z<5g1jX@H-WRM}1`ZDSB>@oT!yAX9E%rsltiCs*$Gm<@#<87w)p?vQ?v`8RjjWu7zm;^xMA(tqG{x7P%rg-Kd-w1DQjWin3j79_FEtDhF<u2**qHy>gx)UfT=22GInn?_|Hk2ZOv3#cOrz^}Qy8uRKo-0oDkwFaeY}pBh_&4wKr&H@bphhVK<up~)m_$J2G~000<1Xpx;Be$9^%ieom|}e1mrN%9Hi$X5`6%l7=rh4By9I76#durUod^>6E01Hp@Gs}{`d8y3u_9@FpDcObkVFK(W~e=p^d;%P=^KM3vqWxTn0QIY*<1+nD%(Gi<uvs3;A;15unJ@Z<up~)m_$J1D~oN(u`>3vfphsIxe;`0yf;bSjX@9jYNAK|{VwJFtTFf_qC`C|mnAU1pGOk68`o`{u_)-hsbT9Srxz%EgEvl%zD*R<A&4%K|0U=1v|^%V{6u77=20`=p9l}F4Tucfvj+3@f@J<Ux(XsE%sEuk*;@$sGnHkVxMA}3rGJ1$+-+=Ok2zMCic(CsC);q;{%^<svwr3|p#f88mOU1inoSPlA&F(1xJ!?e$$0E+rXDU<%w`9d$QnTQDxYnK>u=t@{4A<;<wRj%h<HiO*Kt6rdE0fwu^{OA;BurD^;jT!gD4u-mrOwPYNBn*u{G)K;5@2(<wSI5i8e64@F8jCD~uM`<1X>N>oL0#^;sZc=20`goJItlP4Xz3^-GWVu62M#p#@@MiFQfYi(E+MD~w^(_cZAKw0Pwr{RJ#8j&T~roLm*<D%&oR|25<9=y0QAjYK>yk3CewoLWfrZPgXj^e^JH${6M&wgqf1gDp;%#0VSePVy_8<6+sc;C`wlyF_VzjWI~X(OM7SZQCiEn@ErJrZK4_pb#K4(Rd1%mRdmcA(c6i<7w%%?n$a)^#^5Om_10JmR%IgXOuXA%xI{^;4i9u<wSI5i8dP8j9fdkD~>tTx?#7#;4G>m^#N{b=22hSog!)FA&)qQ|6%Fqv>Wdtv2F?@!FW{Ilt&V+WXf&Hu`%cKw0`YAv;r(H-gpO>l0*UgH<TmTv2v!M;9=t;p%DsVgF9Q>*-jPtCyykX|6%g-uYKq(r!8Y)f^buw^C1lQCz>JD<1X>N{W1O{x(H%#o(fgK(E)0nFq9&g^C0xzuVmyn^;sY-o;OXs@IeN*XNe+%v3$F|@gb@>y#a16o;^;&i$*}@D~uMMv1+EQoiXnsv2F=xig+2tmR~@sdE0c<<tgLy;A8JNpcZZ}o;OYGkaa-vDxXLF<0SIvvVW=~ya)<wf;=$2l}7{iDBCN6|044AuYamIv=m8ggEkW0)d&dqD4%5hm@Vo4p?#_@p$Z@~%q&&dl}Z8S4VWUDxhSuf$$0E+y9;zKjx1D{mRdmbHiB)N<6-FXv@zTTm_%=U%y3lLjR+L>G_)&{u^{OA;D6;f^#@^Mg*r&qjZH|tZQD7V^e?9GrDgv<yF_MhfGb~@oJItlO_w5<@GYk8;4G>yunKf*o^V*hmjOV$WREO_-Y4Lf$z$(0pcZZ}#3)(Tl|)G8C5#!B;ccev?n$O>rAk>M%rI5kodiIyZPG`P|0Rr<v~c<bwhL}ti9Q;N*<1nV4VWUDn@j5Qqj2VIrVwFbfD2REnoUf%G@2uT{uT7}rFE)t^$KZXz<6BNm0Ja!D3mUh{bA$lrDMk<qXA?t(Rf_em0Jb3Y1VCr<R$0z;9>7Ry9H=2hB;Q&mk3?AG@2uT{wDPNrZM_0rVwc^f;m&%^CC^UWS=aJ@L~1nq;TSFu?=Eto-rE3m{<w7FP=Y<<shc{sc`3P?L=g2m@!d}*+v2WFOV#nu`%cKw0`YAv;rU|pFL65l
+local env = (getgenv and getgenv()) or _G
+if env.KRLAuto then pcall(env.KRLAuto.Destroy) end
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local pg = Players.LocalPlayer:WaitForChild("PlayerGui")
+local VIM
+pcall(function() VIM = game:GetService("VirtualInputManager") end)
+
+local CFG = {
+	LIMIT_CUT = 0.5,      -- km/h di bawah batas atas, daya mulai dilepas
+	STOP_RED = false,     -- true = sinyal merah ikut menghentikan kereta
+	CLOSE_WAIT = 5,       -- detik setelah pintu tertutup sebelum lepas rem
+	HORN_HOLD = 1.0,      -- detik tombol klakson ditahan
+	HORN_DIST = 10,       -- m, jarak kartu 8K Whistle saat klakson dibunyikan
+	DECEL = 0.5,          -- m/s^2, kecilkan agar mengerem lebih awal
+	STOP_MARGIN = 0,      -- m sebelum Max Stop Marker
+	SIGNAL_MARGIN = 8,    -- m sebelum sinyal merah
+	YELLOW_LIMIT = 40,    -- km/h saat sinyal kuning
+	STATION_DIST = 250,   -- m, mulai merayap dari jarak ini ke stasiun
+	STATION_SPEED = 25,   -- km/h sambil mencari Stop Marker
+	LIMIT_BONUS = 5,      -- toleransi di atas LIMIT (35 aman, 36 melanggar)
+	UNDER_BAND = 4,
+	OVER_BAND = 2,
+	DOOR_MIN = 5,         -- detik minimal pintu terbuka
+	SLOW_DOWN = true,     -- rem saat batas kecepatan turun / kecepatan melebihi
+	HOLD_BRAKE = 5,
+	TICK = 0.2,
+	MIN_CHANGE_GAP = 0.5,
+	NOTCH_DECEL = 0.12,   -- perkiraan m/s^2 per notch rem (kebablasan: kecilkan)
+	BRAKE_LAG = 0.8,      -- detik jeda rem mulai bekerja
+	START_BRAKE = 0.35,   -- m/s^2, mulai mengerem saat butuh sebesar ini
+}
+
+local HttpService = game:GetService("HttpService")
+local CFG_FILE = "KRLAuto_config.json"
+
+-- { kunci, nama di menu, minimum, maksimum } ; tanpa angka = pilihan ya/tidak
+local ITEMS = {
+	{ "LIMIT_BONUS", "Bonus limit (km/h)", 0, 10 },
+	{ "LIMIT_CUT", "Lepas daya sebelum batas", 0, 5 },
+	{ "HORN_DIST", "Jarak klakson (m)", 0, 1000 },
+	{ "HORN_HOLD", "Lama klakson (dtk)", 0.1, 5 },
+	{ "DOOR_MIN", "Pintu terbuka min (dtk)", 0, 120 },
+	{ "CLOSE_WAIT", "Jeda tutup-jalan (dtk)", 0, 60 },
+	{ "DECEL", "Rencana perlambatan", 0.1, 1.5 },
+	{ "NOTCH_DECEL", "Kekuatan per notch rem", 0.03, 0.5 },
+	{ "START_BRAKE", "Ambang mulai rem", 0.1, 1.2 },
+	{ "BRAKE_LAG", "Jeda rem (dtk)", 0, 3 },
+	{ "STOP_MARGIN", "Berhenti sebelum 10G (m)", 0, 20 },
+	{ "HOLD_BRAKE", "Notch rem saat berhenti", 1, 8 },
+	{ "MIN_CHANGE_GAP", "Jeda ganti tuas (dtk)", 0.2, 3 },
+	{ "SLOW_DOWN", "Rem turunkan kecepatan" },
+	{ "STOP_RED", "Berhenti di sinyal merah" },
+	{ "SIGNAL_MARGIN", "Jarak sebelum merah (m)", 0, 100 },
+}
+
+local DEFAULTS = table.clone(CFG)
+
+local function setCfg(item, value)
+	local key, lo, hi = item[1], item[3], item[4]
+	if not lo then
+		if type(value) == "boolean" then CFG[key] = value end
+		return
+	end
+	value = tonumber((tostring(value):gsub(",", ".")))
+	if not value or value ~= value then return end
+	value = math.clamp(value, lo, hi)
+	if key == "HOLD_BRAKE" then value = math.floor(value + 0.5) end
+	CFG[key] = value
+end
+
+pcall(function()
+	if isfile and isfile(CFG_FILE) then
+		local saved = HttpService:JSONDecode(readfile(CFG_FILE))
+		for _, item in ipairs(ITEMS) do
+			if saved[item[1]] ~= nil then setCfg(item, saved[item[1]]) end
+		end
+	end
+end)
+
+local function saveCfg()
+	pcall(function()
+		if writefile then writefile(CFG_FILE, HttpService:JSONEncode(CFG)) end
+	end)
+end
+
+local enabled, dry, alive = false, true, true
+local mode = (UIS.TouchEnabled and not UIS.KeyboardEnabled) and "touch" or "mouse"
+local curPower, curBrake
+local phase, phaseT, departing, lastChange = "RUN", 0, false, 0
+local ctl = { P = {}, B = {} }
+local lastAction = "-"
+local lastSync = 0
+local cardLimit
+local gui, statusLbl, btnOn, btnDry, btnMode
+
+-- ===== util =====
+local function tx(o)
+	return (o.Text:gsub("<[^>]+>", ""):gsub("^%s+", ""):gsub("%s+$", ""))
+end
+
+local function shown(o)
+	local cur = o
+	while cur and cur ~= pg do
+		if cur:IsA("GuiObject") and not cur.Visible then return false end
+		if cur:IsA("ScreenGui") and not cur.Enabled then return false end
+		cur = cur.Parent
+	end
+	return true
+end
+
+local function center(o)
+	return o.AbsolutePosition + o.AbsoluteSize / 2
+end
+
+local function parseDist(s)
+	local v, unit = s:lower():gsub(",", "."):match("^%s*(%-?[%d%.]+)%s*(k?m)$")
+	v = tonumber(v)
+	if not v then return nil end
+	return unit == "km" and v * 1000 or v
+end
+
+local function num(s) return tonumber(s:match("^(%d+)$")) end
+local function signNum(s) return tonumber(s:match("^(%d+)$") or s:match("^(%d+)%s*km/h$")) end
+
+-- cari lampu sinyal yang menyala di sekitar label kode sinyal (mis. B210)
+local function signalColor(anchor)
+	local card = anchor.Parent
+	for _ = 1, 4 do
+		if not card or card == pg or not card:IsA("GuiObject") then break end
+		local white = {} -- lampu putih sinyal langsir
+		for _, o in ipairs(card:GetDescendants()) do
+			if o:IsA("GuiObject") and not o:IsA("TextLabel") and not o:IsA("TextButton") and shown(o) then
+				local s = o.AbsoluteSize
+				if s.X > 4 and s.X < 40 and math.abs(s.X - s.Y) < 3 then
+					local c, tr
+					if o:IsA("ImageLabel") or o:IsA("ImageButton") then
+						c, tr = o.ImageColor3, o.ImageTransparency
+					else
+						c, tr = o.BackgroundColor3, o.BackgroundTransparency
+					end
+					if tr < 0.5 then
+						if c.R > 0.9 and c.G > 0.9 and c.B > 0.9 and o:FindFirstChildOfClass("UICorner") then
+							white[#white + 1] = center(o)
+						end
+						if c.R > 0.7 and c.G < 0.4 and c.B < 0.4 then return "MERAH" end
+						if c.R > 0.7 and c.G > 0.55 and c.B < 0.4 then return "KUNING" end
+						if c.G > 0.7 and c.R < 0.65 and c.B < 0.6 then return "HIJAU" end
+					end
+				end
+			end
+		end
+		if #white > 0 then return "PUTIH" end -- sinyal langsir: boleh jalan
+		card = card.Parent
+	end
+	return "?"
+end
+
+-- ===== klik =====
+-- kotak tuas ada di kanan teks P1/B1/N, pada baris yang sama
+local function pickTarget(label)
+	local lc, lx = center(label).Y, label.AbsolutePosition.X
+	local cur = label.Parent
+	for _ = 1, 2 do
+		if not cur or cur == pg then break end
+		local best, bs
+		for _, o in ipairs(cur:GetDescendants()) do
+			if o ~= label and o:IsA("GuiObject") and shown(o)
+				and o.AbsoluteSize.X > 12 and o.AbsoluteSize.X < 120 and o.AbsoluteSize.Y < 60
+				and not ((o:IsA("TextLabel") or o:IsA("TextButton")) and o.Text ~= "") then
+				local dx = o.AbsolutePosition.X - lx
+				if dx >= 0 and dx < 80 and math.abs(center(o).Y - lc) <= label.AbsoluteSize.Y / 2 + 2 then
+					local s = dx - (o:IsA("GuiButton") and 1000 or 0)
+					if not bs or s < bs then best, bs = o, s end
+				end
+			end
+		end
+		if best then return best end
+		cur = cur.Parent
+	end
+	return label
+end
+
+local function fire(signal, ...)
+	local n = 0
+	if getconnections then
+		for _, c in ipairs(getconnections(signal)) do
+			local args = table.pack(...)
+			if pcall(function()
+				if c.Fire then c:Fire(table.unpack(args, 1, args.n))
+				else c.Function(table.unpack(args, 1, args.n)) end
+			end) then n += 1 end
+		end
+	elseif firesignal and pcall(firesignal, signal, ...) then
+		n = 1
+	end
+	return n
+end
+
+local tapOff -- selisih koordinat tap terhadap koordinat GUI
+
+local function rawTap(x, y, hold, id)
+	if mode == "touch" then
+		VIM:SendTouchEvent(id or 7, 0, x, y)
+		task.wait(hold or 0.06)
+		VIM:SendTouchEvent(id or 7, 2, x, y)
+	else
+		VIM:SendMouseButtonEvent(x, y, 0, true, game, 0)
+		task.wait(hold or 0.05)
+		VIM:SendMouseButtonEvent(x, y, 0, false, game, 0)
+	end
+end
+
+-- tap sekali di lapisan transparan, ukur di mana tap itu benar-benar jatuh
+local function calibrate()
+	if not VIM then return false end
+	local sg = Instance.new("ScreenGui")
+	sg.DisplayOrder = 100000
+	sg.IgnoreGuiInset = true
+	pcall(function() sg.ScreenInsets = Enum.ScreenInsets.None end)
+	local shield = Instance.new("TextButton")
+	shield.Size = UDim2.fromScale(1, 1)
+	shield.BackgroundTransparency = 1
+	shield.Text = ""
+	shield.Parent = sg
+	sg.Parent = gui.Parent
+	task.wait(0.1)
+	local sent = workspace.CurrentCamera.ViewportSize / 2
+	local got
+	local con = UIS.InputBegan:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseButton1 then
+			got = Vector2.new(i.Position.X, i.Position.Y)
+		end
+	end)
+	pcall(rawTap, sent.X, sent.Y)
+	task.wait(0.2)
+	con:Disconnect()
+	sg:Destroy()
+	if got then tapOff = sent - got end
+	return got ~= nil
+end
+
+local function click(target)
+	local c = center(target)
+
+	if mode ~= "handler" then
+		if not VIM or (not tapOff and not calibrate()) then return false end
+		local p = c + tapOff
+		return (pcall(rawTap, p.X, p.Y))
+	end
+
+	local function input(state)
+		return {
+			UserInputType = Enum.UserInputType.Touch, UserInputState = state,
+			Position = Vector3.new(c.X, c.Y, 0), Delta = Vector3.zero, KeyCode = Enum.KeyCode.Unknown,
+		}
+	end
+	local n = fire(target.InputBegan, input(Enum.UserInputState.Begin), false)
+	if target:IsA("GuiButton") then n += fire(target.MouseButton1Down, c.X, c.Y) end
+	task.wait(0.05)
+	n += fire(target.InputEnded, input(Enum.UserInputState.End), false)
+	if target:IsA("GuiButton") then
+		n += fire(target.MouseButton1Up, c.X, c.Y)
+		n += fire(target.MouseButton1Click)
+		n += fire(target.Activated, input(Enum.UserInputState.End), 1)
+	end
+	return n > 0
+end
+
+local function press(kind, n)
+	local lbl
+	if kind == "P" then lbl = ctl.P[n]
+	elseif kind == "B" then lbl = ctl.B[n]
+	elseif kind == "EB" then lbl = ctl.EB
+	elseif kind == "PN" then lbl = ctl.NP
+	else lbl = ctl.NB end
+	if not lbl then
+		lastAction = kind .. " tidak ditemukan"
+		return false
+	end
+	local ok = click(pickTarget(lbl))
+	lastAction = kind .. (n or "") .. (ok and " diklik" or " GAGAL")
+	return ok
+end
+
+local function apply(kind, n)
+	if dry then return end
+	if kind ~= "P" and curPower ~= 0 then
+		if not press("PN") then return end
+		curPower = 0
+		task.wait(0.15)
+	end
+	if kind ~= "B" and kind ~= "EB" and curBrake ~= 0 then
+		if not press("BN") then return end
+		curBrake = 0
+		task.wait(0.15)
+	end
+	if kind == "P" and curPower ~= n then
+		if press("P", n) then curPower = n end
+	elseif kind == "B" and curBrake ~= n then
+		if press("B", n) then curBrake = n end
+	elseif kind == "EB" and curBrake ~= 9 then
+		if press("EB") then curBrake = 9 end
+	end
+end
+
+-- ===== klakson di S.35 =====
+local hornPos
+local horned, whistleDist, whistleSeen = false, nil, false
+
+local tapIconRef
+
+local function honk()
+	if not hornPos then
+		lastAction = tapIconRef(2, CFG.HORN_HOLD) and "klakson dibunyikan" or "ikon klakson tidak ketemu"
+		return
+	end
+	if not VIM or (not tapOff and not calibrate()) then return end
+	local p = hornPos + tapOff
+	pcall(rawTap, p.X, p.Y, CFG.HORN_HOLD, 8)
+	lastAction = "klakson dibunyikan"
+end
+
+-- kartu "8K - Whistle": cari jaraknya, bunyikan sekali saat sudah dekat
+local function cardDistance(title, pool)
+	local c = center(title)
+	local best, dist = nil, nil
+	for _, q in ipairs(pool) do
+		local d = parseDist(tx(q))
+		if d then
+			local off = center(q) - c
+			-- harus di kartu yang sama: jarak sinyal di kanan layar tidak boleh ikut terbaca
+			if math.abs(off.Y) < 25 and math.abs(off.X) < 200 then
+				local score = math.abs(off.X) + 5 * math.abs(off.Y)
+				if not best or score < best then best, dist = score, d end
+			end
+		end
+	end
+	return dist
+end
+
+local function checkHorn(pool)
+	whistleDist, whistleSeen = nil, false
+	for _, o in ipairs(pool) do
+		if tx(o):lower():find("whistle", 1, true) then
+			whistleSeen = true
+			whistleDist = cardDistance(o, pool)
+			if whistleDist then break end
+		end
+	end
+	if not whistleDist or whistleDist > CFG.HORN_DIST + 10 then
+		horned = false
+	elseif whistleDist <= CFG.HORN_DIST and whistleDist > -5 and not horned
+		and enabled and not dry then
+		horned = true
+		task.spawn(honk)
+	end
+end
+
+-- minta pengguna menyentuh tombol klakson sekali
+local function setupHorn()
+	enabled, hornPos = false, nil
+	lastAction = "sentuh tombol KLAKSON"
+	local con = UIS.InputBegan:Connect(function(i)
+		if i.UserInputType ~= Enum.UserInputType.Touch and i.UserInputType ~= Enum.UserInputType.MouseButton1 then return end
+		hornPos = hornPos or Vector2.new(i.Position.X, i.Position.Y)
+	end)
+	local t0 = os.clock()
+	while not hornPos and os.clock() - t0 < 20 and alive do task.wait(0.1) end
+	con:Disconnect()
+	if not hornPos then
+		lastAction = "set klakson batal"
+		return
+	end
+	task.wait(1.5)
+	honk() -- tes: klakson harus berbunyi lagi dengan sendirinya
+	lastAction = "tes klakson selesai"
+end
+
+-- ===== pintu =====
+local doors = { buka = {}, tutup = {} }
+local recording, recCon, panel
+local doorStep = 0
+
+local saveRef
+
+local function record(which)
+	if recCon then
+		recCon:Disconnect()
+		recCon = nil
+		lastAction = "rekam " .. recording .. ": " .. #doors[recording] .. " tap"
+		recording = nil
+		if saveRef then saveRef() end
+		return
+	end
+	enabled, recording, doors[which] = false, which, {}
+	lastAction = "merekam " .. which .. ", tekan lagi utk selesai"
+	recCon = UIS.InputBegan:Connect(function(i)
+		if i.UserInputType ~= Enum.UserInputType.Touch and i.UserInputType ~= Enum.UserInputType.MouseButton1 then return end
+		local x, y = i.Position.X, i.Position.Y
+		local a, sz = panel.AbsolutePosition, panel.AbsoluteSize
+		if panel.Visible and x >= a.X and x <= a.X + sz.X and y >= a.Y and y <= a.Y + sz.Y then return end
+		table.insert(doors[which], Vector2.new(x, y))
+	end)
+end
+
+local function playDoors(which)
+	if dry or not VIM or (not tapOff and not calibrate()) then return end
+	for _, pos in ipairs(doors[which]) do
+		local q = pos + tapOff
+		pcall(rawTap, q.X, q.Y, 0.1, 9)
+		task.wait(0.8)
+	end
+	lastAction = "pintu " .. which
+end
+
+-- ===== ikon toolbar & simpan tap =====
+local TAP_FILE = "KRLAuto_tap.json"
+local toolbarCount = 0
+
+local function saveTaps()
+	pcall(function()
+		local function pack(list)
+			local out = {}
+			for _, p in ipairs(list) do out[#out + 1] = { p.X, p.Y } end
+			return out
+		end
+		writefile(TAP_FILE, HttpService:JSONEncode({
+			horn = pack(hornPos and { hornPos } or {}), buka = pack(doors.buka), tutup = pack(doors.tutup),
+		}))
+	end)
+end
+
+pcall(function()
+	if not (isfile and isfile(TAP_FILE)) then return end
+	local d = HttpService:JSONDecode(readfile(TAP_FILE))
+	for _, which in ipairs({ "buka", "tutup" }) do
+		for _, p in ipairs(d[which] or {}) do table.insert(doors[which], Vector2.new(p[1], p[2])) end
+	end
+	if d.horn and d.horn[1] then hornPos = Vector2.new(d.horn[1][1], d.horn[1][2]) end
+end)
+
+saveRef = saveTaps
+
+-- urutan ikon: (<), petir, klakson, pintu, lampu, wiper, kamera, kamera, telepon, film
+local function toolbarRow()
+	local root = pg:FindFirstChild("DrivingBaru")
+	local sp = root and root:FindFirstChild("Kanan") and root.Kanan:FindFirstChild("Speedo")
+	if not sp then return {} end
+	local top = sp.AbsolutePosition.Y
+	local row = {}
+	for _, o in ipairs(root:GetDescendants()) do
+		if o:IsA("GuiButton") and shown(o) then
+			local sz, c = o.AbsoluteSize, center(o)
+			if sz.X >= 12 and sz.X <= 80 and sz.Y <= 80 and c.Y < top and c.Y > top - 70 then
+				row[#row + 1] = o
+			end
+		end
+	end
+	table.sort(row, function(a, b) return center(a).X < center(b).X end)
+	local out = {}
+	for _, o in ipairs(row) do
+		if #out == 0 or center(o).X - center(out[#out]).X > 10 then out[#out + 1] = o end
+	end
+	return out
+end
+
+-- nomor: 1 = pantograf, 2 = klakson, 3 = pintu
+local function toolbarIcon(i)
+	local row = toolbarRow()
+	toolbarCount = #row
+	if #row == 10 then return row[i + 1] end
+	if #row == 9 then return row[i] end
+	return nil
+end
+
+local function tapIcon(i, hold)
+	local btn = toolbarIcon(i)
+	if not btn or dry or not VIM or (not tapOff and not calibrate()) then return false end
+	local p = center(btn) + tapOff
+	return (pcall(rawTap, p.X, p.Y, hold, 8))
+end
+
+tapIconRef = tapIcon
+
+local stallSince, pantoTried = nil, false
+local everMoved = false -- sudah pernah jalan = pantograf pasti naik
+
+-- daya sudah diberi tapi kereta diam 8 detik: naikkan pantograf (sekali saja)
+local function checkPanto(v, kind, now)
+	if v > 3 then everMoved = true end
+	-- ikon petir adalah saklar: jangan ditekan lagi setelah kereta pernah jalan
+	if everMoved then stallSince = nil return end
+	if not enabled or dry or v >= 0.5 or kind ~= "P" then
+		stallSince = nil
+		return
+	end
+	stallSince = stallSince or now
+	if not pantoTried and now - stallSince >= 8 then
+		pantoTried = true
+		task.spawn(function()
+			lastAction = tapIcon(1) and "pantograf ditekan" or "ikon pantograf tidak ketemu"
+		end)
+	end
+end
+
+-- ===== keputusan =====
+local function speedo()
+	local cur = pg
+	for _, name in ipairs({ "DrivingBaru", "Kanan", "Speedo" }) do
+		cur = cur and cur:FindFirstChild(name)
+	end
+	return cur
+end
+
+-- ambil angka limit dari sekumpulan label (abaikan bayangan "888" dan label transparan)
+local function readLimit(list)
+	table.sort(list, function(m, k) return m.x < k.x end)
+	local str, last = "", nil
+	for _, f in ipairs(list) do
+		local d = f.o.TextTransparency < 0.5 and tx(f.o):gsub("[^%d]", "") or ""
+		if d ~= "" and not d:match("^8+$") and d ~= last then
+			local val = tonumber(d)
+			if #d >= 2 and val >= 15 and val <= 160 then return val end
+			str, last = str .. d, d
+		end
+	end
+	local val = tonumber(str)
+	if val and val >= 15 and val <= 160 then return val end
+end
+
+local function allowed(d, vEnd)
+	local ms = vEnd / 3.6
+	return math.sqrt(ms * ms + 2 * CFG.DECEL * math.max(d, 0)) * 3.6
+end
+
+local function chooseNotch(v, va)
+	if va < 1.5 and v < 3 then return "B", CFG.HOLD_BRAKE end
+	local diff = va - v
+	if diff < -CFG.OVER_BAND then return "B", math.clamp(math.ceil(-diff / 4), 1, 8) end
+	if diff > CFG.UNDER_BAND then return "P", math.clamp(math.ceil(diff / 10), 1, 5) end
+	return "N", 0
+end
+
+-- true jika HUD jelas menulis pintu masih terbuka (tombol "Close doors" tidak terhitung)
+local function doorsStillOpen(pool)
+	for _, o in ipairs(pool) do
+		local t = tx(o):lower()
+		if t:find("pintu terbuka", 1, true) or t:find("doors open", 1, true) or t:find("door open", 1, true) then
+			return true
+		end
+	end
+	return false
+end
+
+local hud = { lever = "-" }
+local hudUpdate, hudReset
+local brakeLog, wasBraking, redCount = {}, false, 0
+local departAt -- jadwal berangkat (detik sejak 00:00)
+
+local function tick()
+	local pool = {}
+	for _, o in ipairs(pg:GetDescendants()) do
+		if (o:IsA("TextLabel") or o:IsA("TextButton") or o:IsA("TextBox")) and o.Text ~= "" and shown(o)
+			and not o:IsDescendantOf(gui) then
+			pool[#pool + 1] = o
+		end
+	end
+
+	-- label terdekat yang lolos pred; filter(dx, dy) membatasi arah
+	local function nearest(anchor, pred, wy, filter)
+		local a = center(anchor)
+		local best, bs, bv
+		for _, o in ipairs(pool) do
+			if o ~= anchor then
+				local val = pred(tx(o))
+				if val ~= nil then
+					local d = center(o) - a
+					if not filter or filter(d.X, d.Y) then
+						local s = math.abs(d.X) + wy * math.abs(d.Y)
+						if not bs or s < bs then best, bs, bv = o, s, val end
+					end
+				end
+			end
+		end
+		return best, bv
+	end
+
+	local speedAnchor
+	local v, limit, marker, station, sigDist, sigCol, sigName
+	local restr = {}
+	local new = { P = {}, B = {} }
+	local ns = {}
+
+	for _, o in ipairs(pool) do
+		local t = tx(o)
+		local lt = t:lower()
+		local p, b = t:match("^P([1-5])$"), t:match("^B([1-8])$")
+		if lt == "km/h" then
+			-- angka kecepatan tepat di atas tulisan km/h
+			local _, val = nearest(o, num, 1, function(dx, dy) return math.abs(dx) < 25 and dy < 0 and dy > -45 end)
+			v = val or v
+			if val then speedAnchor = o end
+		elseif lt == "limit" then
+			-- angka limit tepat di bawah tulisan LIMIT
+			local found, a = {}, center(o)
+			for _, q in ipairs(pool) do
+				local d = center(q) - a
+				if q ~= o and math.abs(d.X) < 45 and d.Y > 0 and d.Y < 40 then
+					found[#found + 1] = { x = d.X, o = q }
+				end
+			end
+			limit = readLimit(found) or limit
+		elseif lt:find("speed limit", 1, true) and not lt:find("end of", 1, true) then
+			local d = cardDistance(o, pool)
+			local vr
+			local card = o.Parent
+			for _ = 1, 3 do
+				if vr or not card or card == pg or not card:IsA("GuiObject") then break end
+				for _, q in ipairs(card:GetDescendants()) do
+					if q:IsA("TextLabel") and s
